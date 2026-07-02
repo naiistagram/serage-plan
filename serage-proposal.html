@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SERAGE: Website Rebuild Proposal</title>
+<style>
+  :root{
+    --bg:#0a0b0d;
+    --bg-alt:#101216;
+    --card:#15171c;
+    --line:#24272e;
+    --text:#f3f4f6;
+    --muted:#9aa0ab;
+    --accent:#8b5cf6;
+    --accent-soft:rgba(139,92,246,0.14);
+    --good:#3ddc97;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Inter","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,11,13,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-weight:800;letter-spacing:0.04em;font-size:15px;}
+  .logo span{color:var(--accent);}
+  .navlinks{display:flex;gap:28px;}
+  .navlinks a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.02em;transition:color .2s;}
+  .navlinks a:hover{color:var(--text);}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:120px 0 90px;
+    background:
+      radial-gradient(ellipse 800px 500px at 15% -10%, rgba(139,92,246,0.22), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 0%, rgba(61,220,151,0.10), transparent 55%),
+      var(--bg);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--accent);font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    background:var(--accent-soft);border:1px solid rgba(139,92,246,0.35);
+    padding:6px 14px;border-radius:999px;margin-bottom:28px;
+  }
+  h1.title{
+    font-size:clamp(40px,6vw,74px);
+    font-weight:800;
+    letter-spacing:-0.03em;
+    line-height:1.02;
+    margin:0 0 24px;
+    max-width:900px;
+  }
+  h1.title .accent{color:var(--accent);}
+  .lede{
+    font-size:19px;color:var(--muted);max-width:680px;margin:0 0 40px;
+  }
+  .hero-meta{display:flex;flex-wrap:wrap;gap:40px;padding-top:32px;border-top:1px solid var(--line);}
+  .hero-meta div{display:flex;flex-direction:column;gap:4px;}
+  .hero-meta .label{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);}
+  .hero-meta .value{font-size:16px;font-weight:700;}
+
+  /* SECTION HEADERS */
+  section{padding:88px 0;border-bottom:1px solid var(--line);}
+  .kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:14px;}
+  h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-0.02em;margin:0 0 16px;}
+  .section-lede{color:var(--muted);font-size:16px;max-width:640px;margin-bottom:48px;}
+
+  /* PHASE TIMELINE */
+  .phase-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px;}
+  .phase-tile{background:var(--card);padding:26px 20px;}
+  .phase-num{font-size:12px;color:var(--accent);font-weight:800;letter-spacing:0.1em;margin-bottom:10px;}
+  .phase-tile h4{font-size:15px;margin:0 0 6px;font-weight:700;letter-spacing:-0.01em;}
+  .phase-tile p{font-size:13px;color:var(--muted);margin:0;}
+  @media(max-width:900px){.phase-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.phase-grid{grid-template-columns:1fr;}}
+
+  /* PHASE DETAIL BLOCKS */
+  .phase-block{
+    display:grid;grid-template-columns:200px 1fr;gap:40px;
+    padding:44px 0;border-top:1px solid var(--line);
+  }
+  .phase-block:first-of-type{border-top:none;}
+  .phase-side{position:sticky;top:88px;align-self:start;}
+  .phase-side .tag{
+    display:inline-block;background:var(--accent);color:#0a0b0d;font-weight:800;font-size:12px;
+    padding:5px 12px;border-radius:6px;letter-spacing:0.04em;margin-bottom:12px;
+  }
+  .phase-side h3{font-size:22px;margin:0;font-weight:800;letter-spacing:-0.01em;}
+  .phase-content ul{margin:0 0 18px;padding-left:20px;}
+  .phase-content li{margin-bottom:10px;color:#dcdfe4;}
+  .phase-content li::marker{color:var(--accent);}
+  .phase-content .note{
+    background:var(--accent-soft);border:1px solid rgba(139,92,246,0.3);
+    border-radius:10px;padding:14px 18px;font-size:14px;color:#e4d7ff;margin-top:8px;
+  }
+  .flow{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 24px;
+    font-size:14px;font-weight:700;
+  }
+  .flow span.step{background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px;}
+  .flow span.arrow{color:var(--accent);}
+  @media(max-width:760px){.phase-block{grid-template-columns:1fr;}.phase-side{position:static;}}
+
+  /* OPTION CARDS */
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px;}
+  .opt-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;}
+  .opt-card.b{border-color:rgba(61,220,151,0.35);}
+  .opt-card .opt-label{font-size:12px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  .opt-card h4{font-size:22px;margin:0 0 16px;font-weight:800;}
+  .opt-card ul{padding-left:18px;margin:0;}
+  .opt-card li{margin-bottom:10px;font-size:14.5px;color:#dcdfe4;}
+  @media(max-width:760px){.options{grid-template-columns:1fr;}}
+
+  /* CATEGORY MAPPING */
+  .map-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:24px 0;}
+  .map-table th,.map-table td{padding:16px 24px;text-align:left;font-size:15px;}
+  .map-table th{background:var(--bg-alt);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;}
+  .map-table tr:not(:last-child) td{border-bottom:1px solid var(--line);}
+  .map-table td.serage{color:var(--accent);font-weight:700;}
+
+  /* STATS BAR */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .stat{background:var(--card);padding:32px 24px;text-align:center;}
+  .stat .num{font-size:34px;font-weight:800;color:var(--accent);letter-spacing:-0.02em;}
+  .stat .lab{font-size:13px;color:var(--muted);margin-top:6px;}
+  @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr);}}
+
+  /* PRICING */
+  .pricing{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .price-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px;}
+  .price-card .amount{font-size:38px;font-weight:800;letter-spacing:-0.02em;margin:8px 0 4px;}
+  .price-card .amount span{font-size:15px;color:var(--muted);font-weight:600;}
+  .price-card h4{margin:0;font-size:14px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);}
+  .price-card ul{padding-left:18px;margin-top:18px;}
+  .price-card li{font-size:14px;color:#dcdfe4;margin-bottom:8px;}
+  @media(max-width:700px){.pricing{grid-template-columns:1fr;}}
+
+  /* DECISION TABLE */
+  .decision-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .decision-table th,.decision-table td{padding:18px 22px;text-align:left;font-size:14.5px;vertical-align:top;}
+  .decision-table th{background:var(--bg-alt);font-size:13px;letter-spacing:0.03em;}
+  .decision-table th:first-child,.decision-table td:first-child{color:var(--muted);font-weight:700;width:200px;}
+  .decision-table tr:not(:last-child) td, .decision-table tr:not(:last-child) th{border-bottom:1px solid var(--line);}
+
+  /* FOOTER / CTA */
+  .cta{
+    padding:100px 0;text-align:center;
+    background:radial-gradient(ellipse 700px 400px at 50% 0%, rgba(139,92,246,0.18), transparent 60%);
+  }
+  .cta h2{margin-bottom:14px;}
+  .cta p{color:var(--muted);max-width:520px;margin:0 auto 32px;}
+  .btn{
+    display:inline-block;background:var(--accent);color:#0a0b0d;font-weight:800;
+    padding:16px 36px;border-radius:10px;text-decoration:none;font-size:15px;letter-spacing:0.02em;
+    transition:transform .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  footer{padding:32px 0;text-align:center;color:var(--muted);font-size:13px;}
+
+  ::selection{background:var(--accent);color:#0a0b0d;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">SERAGE<span>.</span> REBUILD</div>
+    <div class="navlinks">
+      <a href="#phases">Roadmap</a>
+      <a href="#design">Design</a>
+      <a href="#build">Build</a>
+      <a href="#seo">SEO</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Proposal &middot; Website Rebuild</div>
+    <h1 class="title">A catalogue site,<br>rebuilt as a <span class="accent">brand.</span></h1>
+    <p class="lede">Serage.co.uk moves from a WordPress/WooCommerce product-spec layout to the visual polish, motion, and category-storytelling of ajax.systems, without losing a single ranking page, distributor, or compliance document.</p>
+    <div class="hero-meta">
+      <div><span class="label">Client</span><span class="value">Serage</span></div>
+      <div><span class="label">Reference</span><span class="value">ajax.systems</span></div>
+      <div><span class="label">Phases</span><span class="value">5</span></div>
+      <div><span class="label">Ongoing</span><span class="value">Maintenance + SEO</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="phases">
+  <div class="wrap">
+    <div class="kicker">Roadmap</div>
+    <h2>Five phases, one launch.</h2>
+    <p class="section-lede">From sitemap audit to handover, each phase builds on the last, with redirects and rankings protected throughout.</p>
+
+    <div class="phase-grid">
+      <div class="phase-tile"><div class="phase-num">01</div><h4>Discovery</h4><p>Sitemap audit & IA mapping</p></div>
+      <div class="phase-tile"><div class="phase-num">02</div><h4>Design System</h4><p>Dark theme, category tiles</p></div>
+      <div class="phase-tile"><div class="phase-num">03</div><h4>Build</h4><p>Wix Studio or Webflow</p></div>
+      <div class="phase-tile"><div class="phase-num">04</div><h4>SEO + SGE</h4><p>Technical, on-page, AEO</p></div>
+      <div class="phase-tile"><div class="phase-num">05</div><h4>Launch</h4><p>QA, redirects, handover</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+
+    <div class="phase-block">
+      <div class="phase-side"><div class="tag">Phase 01</div><h3>Discovery & UX Architecture</h3></div>
+      <div class="phase-content">
+        <ul>
+          <li>Full sitemap audit of the existing serage.co.uk: products, NDAA/PSTI compliance pages, distributor portal, support/software downloads.</li>
+          <li>Map Ajax's IA pattern onto Serage's actual catalogue.</li>
+          <li>Content audit: flag what's reusable copy vs. what needs rewriting, product specs, NDAA/PSTI declarations, distributor T&amp;Cs.</li>
+        </ul>
+        <div class="flow">
+          <span class="step">Products</span><span class="arrow">→</span>
+          <span class="step">Solutions by facility type</span><span class="arrow">→</span>
+          <span class="step">Trust / Stats</span><span class="arrow">→</span>
+          <span class="step">Compliance</span><span class="arrow">→</span>
+          <span class="step">Contact</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-block" id="design">
+      <div class="phase-side"><div class="tag">Phase 02</div><h3>Design System</h3></div>
+      <div class="phase-content">
+        <ul>
+          <li>Figma (or direct Wix/Webflow) design system: dark theme, bold hero type, category cards with hover states, icon set for IP cameras, NVRs, switches, accessories.</li>
+          <li>Homepage hero replicating Ajax's category tile grid.</li>
+          <li>"Solutions by facility type" module mapped to Serage's real use cases: residential installers, commercial, retail.</li>
+          <li>Stats bar reframing Ajax's proof points around Serage's own numbers.</li>
+        </ul>
+
+        <table class="map-table">
+          <tr><th>Ajax Systems</th><th>Serage</th></tr>
+          <tr><td>Intrusion</td><td class="serage">IP HD</td></tr>
+          <tr><td>Video</td><td class="serage">Analog HD</td></tr>
+          <tr><td>Automation</td><td class="serage">Switches</td></tr>
+          <tr><td>Fire</td><td class="serage">Accessories</td></tr>
+        </table>
+
+        <div class="stats">
+          <div class="stat"><div class="num">200,000+</div><div class="lab">Installs</div></div>
+          <div class="stat"><div class="num">10+</div><div class="lab">Years in business</div></div>
+          <div class="stat"><div class="num">42+</div><div class="lab">Products</div></div>
+          <div class="stat"><div class="num">UK</div><div class="lab">Manufacturing & distribution</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-block" id="build">
+      <div class="phase-side"><div class="tag">Phase 03</div><h3>Build</h3></div>
+      <div class="phase-content">
+        <p style="color:var(--muted);margin-top:0;">Two platform paths, comparison further down this page.</p>
+        <div class="options">
+          <div class="opt-card a">
+            <div class="opt-label">Option A</div>
+            <h4>Wix Studio</h4>
+            <ul>
+              <li>Full CMS collections: Products, Categories, Distributors, News, Support docs</li>
+              <li>Ajax-style animations via native motion + custom code embeds</li>
+              <li>CMS-driven product filtering, not static pages</li>
+              <li>Distributor & NDAA/PSTI pages migrated cleanly</li>
+              <li>Training handover for the client's team</li>
+            </ul>
+          </div>
+          <div class="opt-card b">
+            <div class="opt-label">Option B</div>
+            <h4>Webflow</h4>
+            <ul>
+              <li>Same design fidelity, Webflow CMS collections</li>
+              <li>Custom-coded interactions, closest 1:1 match to Ajax's micro-interactions</li>
+              <li>Clean semantic structure for SEO</li>
+              <li>Post-launch edits need dev support, or a maintenance-plan retainer</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-block" id="seo">
+      <div class="phase-side"><div class="tag">Phase 04</div><h3>SEO + SGE Setup</h3></div>
+      <div class="phase-content">
+        <ul>
+          <li><strong>Technical SEO:</strong> schema markup (Organization, Product, LocalBusiness), sitemap, robots.txt audit.</li>
+          <li><strong>On-page SEO:</strong> title/meta/heading structure across product & category pages.</li>
+          <li><strong>AEO/GEO foundations:</strong> FAQ blocks with concise (&lt;70-word) answers; structured About/Company page built for E-E-A-T.</li>
+          <li><strong>Citation-readiness:</strong> consistent brand profile across LinkedIn, distributor directories, review platforms.</li>
+          <li><strong>Core Web Vitals</strong> performance pass pre-launch.</li>
+        </ul>
+        <div class="note">Applies to both build options: SEO architecture is platform-agnostic.</div>
+      </div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-side"><div class="tag">Phase 05</div><h3>QA, Launch, Handover</h3></div>
+      <div class="phase-content">
+        <ul>
+          <li>Cross-device QA across the full site.</li>
+          <li>Redirects mapped from every old URL, critical, since existing product/category pages currently rank.</li>
+          <li>Launch.</li>
+          <li>Handover docs: Wix → CMS walkthrough video; Webflow → change-request process explained.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Platform Decision</div>
+    <h2>Wix Studio vs. Webflow</h2>
+    <p class="section-lede">Both hit the design brief. The difference is who edits the site after launch, and how close the motion gets to Ajax's.</p>
+    <table class="decision-table">
+      <tr><th></th><th>Wix Studio</th><th>Webflow</th></tr>
+      <tr><td>Client self-editing</td><td>Easiest, native CMS UI</td><td>Requires more training</td></tr>
+      <tr><td>Animation fidelity vs. Ajax</td><td>Good, with custom code embeds</td><td>Best, closest 1:1 match</td></tr>
+      <tr><td>SEO structure</td><td>Solid</td><td>Excellent semantic control</td></tr>
+      <tr><td>Post-launch dependency</td><td>Low, client edits freely</td><td>Higher, dev support recommended</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="pricing" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="kicker">Ongoing</div>
+    <h2>After launch.</h2>
+    <p class="section-lede">Two retainers keep the site secure, current, and visible, independent of which platform is chosen.</p>
+    <div class="pricing">
+      <div class="price-card">
+        <h4>Maintenance</h4>
+        <div class="amount">£100 <span>/ month</span></div>
+        <ul>
+          <li>Hosting liaison</li>
+          <li>Uptime checks</li>
+          <li>Minor content tweaks</li>
+          <li>Security / plugin-equivalent updates</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h4>SEO + SGE Ongoing</h4>
+        <div class="amount">£250 <span>/ month</span></div>
+        <ul>
+          <li>Monthly content & schema updates</li>
+          <li>AEO tracking</li>
+          <li>Citation building</li>
+          <li>Performance monitoring</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Ready to rebuild Serage?</h2>
+    <p>Next step: confirm the platform (Wix Studio or Webflow) and kick off Phase 1 discovery.</p>
+    <a class="btn" href="mailto:nai@rbrandr.com">Get in touch</a>
+  </div>
+</div>
+
+<footer>Prepared for Serage · serage.co.uk rebuild proposal</footer>
+
+</body>
+</html>
